@@ -21,7 +21,7 @@ export default function AuthProvider({ children }) {
     const { username, password } = credentials;
     // call your API -> get token + user
     // here: simulate
-    const fakeUser = { id: 1, name: "Sakthi", roles: "user" };
+    const fakeUser = { id: 1, name: "Sakthi", roles: "admin" };
     const fakeToken = "jwt.token.here";
     setUser(fakeUser);
     setToken(fakeToken);

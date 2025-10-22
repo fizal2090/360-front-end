@@ -10,6 +10,10 @@ import Home from "./Pages/Home";
 import Unauthorised from "./Pages/Unauthorised";
 import Dashboard from "./Pages/Dashboard";
 import Profile from "./Pages/Profile";
+import Customer from "./Pages/Customer";
+import Admin from "./Pages/Admin";
+import LoginPage from "./Pages/LoginPage";
+
 
 export default function App() {
   return (
@@ -28,7 +32,8 @@ export default function App() {
           />
 
           {/* Public-only pages (login/register) */}
-          <Route
+
+                      <Route
             path="login"
             element={
               <PublicRoute>
@@ -36,7 +41,6 @@ export default function App() {
               </PublicRoute>
             }
           />
-
           <Route
             path="profile"
             element={
@@ -65,9 +69,27 @@ export default function App() {
             }
           />
           <Route
-            path="profile"
+            path="customer"
             element={
-              <RequireAuth role={["admin"]}>{/* <Profile /> */}</RequireAuth>
+              <RequireAuth role={["admin", "user"]}>
+                <Customer />
+              </RequireAuth>
+            }
+          />
+          <Route
+            path="admin"
+            element={
+              <RequireAuth role={["admin", "user"]}>
+                <Admin />
+              </RequireAuth>
+            }
+          />
+          <Route
+            path="loginpage"
+            element={
+              <RequireAuth role={["admin", "user"]}>
+                <LoginPage />
+              </RequireAuth>
             }
           />
 
