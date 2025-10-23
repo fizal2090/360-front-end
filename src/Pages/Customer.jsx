@@ -265,7 +265,6 @@ const Customer = () => {
             <span>Book now</span>
           </button>
         </div>
-
         {bookingMessage && (
           <span
             id="bookingMessage"
